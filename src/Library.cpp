@@ -117,7 +117,6 @@ namespace Noctua::Os {
         if (!block) return 1;
         for (LPWCH entry = block; *entry; entry += wcslen(entry) + 1) {
             std::wstring line(entry);
-            // Entries such as "=C:=C:\" name drives' directories, they aren't variables
             size_t equals = line.find(L'=', 1);
             if (line[0] == L'=' || equals == std::wstring::npos) continue;
             pushUtf8(L, line.substr(0, equals));
@@ -225,7 +224,7 @@ namespace Noctua::Os {
 
     static const char* const gcOptions[] = { "collect", "count", "step", "isrunning", "stop", "restart", "setgoal", "setstepmul", "setstepsize", nullptr };
 
-    // os.collectGarbage(option?, argument?), like Lua's collectgarbage. "collect" (the default) runs a full
+    // os.collectGarbage(option?, argument?) "collect" (the default) runs a full
     // cycle and returns the heap's size in KB, "count" returns it without collecting.
     static int os_collectGarbage(lua_State* L) {
         int option = luaL_checkoption(L, 1, "collect", gcOptions);
@@ -282,7 +281,11 @@ namespace Noctua::Os {
         if (task_info(mach_task_self(), MACH_TASK_BASIC_INFO, reinterpret_cast<task_info_t>(&info), &count) == KERN_SUCCESS) {
             lua_pushnumber(L, static_cast<double>(info.resident_size));
             lua_setfield(L, -2, "workingSet");
-            lua_pushnumber(L, static_cast<double>(info.virtual_size));
+        }
+        task_vm_info_data_t vm{};
+        mach_msg_type_number_t vmCount = TASK_VM_INFO_COUNT;
+        if (task_info(mach_task_self(), TASK_VM_INFO, reinterpret_cast<task_info_t>(&vm), &vmCount) == KERN_SUCCESS) {
+            lua_pushnumber(L, static_cast<double>(vm.phys_footprint));
             lua_setfield(L, -2, "private");
         }
 #else
