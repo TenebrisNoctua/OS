@@ -4,7 +4,7 @@
 #include "ILuauHost.h"
 #include "lua.h"
 
-namespace Luwow::Os {
+namespace Noctua::Os {
     using ILuauModule = Luwow::Engine::ILuauModule;
     using ILuauHost = Luwow::Engine::ILuauHost;
     using RunMode = Luwow::Engine::RunMode;
@@ -26,4 +26,4 @@ namespace Luwow::Os {
     private:
         ILuauHost* host = nullptr;
     };
-} // namespace Luwow::Os
+} // namespace Noctua::Os

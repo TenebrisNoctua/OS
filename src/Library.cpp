@@ -37,7 +37,7 @@ extern char** environ;
 #include <malloc/malloc.h>
 #endif
 
-namespace Luwow::Os {
+namespace Noctua::Os {
     ILuauModule* Library::initialize(ILuauHost* host) {
         Library* os = new Library();
         os->host = host;
@@ -445,7 +445,7 @@ namespace Luwow::Os {
     }
 
     const char* Library::getModuleAlias() const {
-        return "Luwow";
+        return "Noctua";
     }
 
     static LuauExport exports[] = {
@@ -470,6 +470,6 @@ namespace Luwow::Os {
     const LuauExport* Library::getExports() const {
         return exports;
     }
-} // namespace Luwow::Os
+} // namespace Noctua::Os
 
-LUWOW_REGISTER_MODULE(Luwow::Os::Library)
+LUWOW_REGISTER_MODULE(Noctua::Os::Library)
